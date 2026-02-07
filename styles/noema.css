@@ -1,14 +1,56 @@
+@font-face {
+  font-family: "Gotham";
+  src: url("../fonts/Gotham/Gotham Book/Gotham Book.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gotham";
+  src: url("../fonts/Gotham/Gotham Medium/Gotham Medium.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gotham";
+  src: url("../fonts/Gotham/Gotham Bold/Gotham Bold.otf") format("opentype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Gotham";
+  src: url("../fonts/Gotham/Gotham Black/Gotham Black.otf") format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --noema-black: #000000;
-  --noema-white: #FFFFFF;
-  --noema-accent: #E74C3C;
-  --noema-accent-dark: #C0392B;
-  --noema-grey-light: #F8F9FA;
-  --noema-grey-medium: #6C757D;
-  --noema-grey-dark: #343A40;
+  --noema-white: #ffffff;
+  --noema-accent: #e74c3c;
+  --noema-accent-dark: #c0392b;
+  --noema-grey-light: #f8f9fa;
+  --noema-grey-medium: #6c757d;
+  --noema-grey-dark: #343a40;
+  --noema-grey-dark-grey: #231f20;
 
-  --font-heading: 'Playfair Display', Georgia, serif;
-  --font-body: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-gotham: "Gotham", sans-serif; /* Gotham (Local) */
+  --font-mestiza: "DM Serif Display", serif; /* Mestiza alternative */
+  --font-freight: "Abril Fatface", serif; /* FreightBigProBlack alternative */
+  --font-petro: "Exo 2", sans-serif; /* PetroSans alternative */
+  --font-agressive: "Anton", sans-serif; /* Agressive alternative */
+
+  --font-heading: var(--font-freight);
+  --font-subheading: var(--font-mestiza);
+  --font-body: var(--font-gotham);
+  --font-tech: var(--font-petro);
+  --font-display: var(--font-agressive);
 
   --spacing-xs: 0.5rem;
   --spacing-sm: 1rem;
@@ -35,7 +77,7 @@ body {
   font-family: var(--font-body);
   font-size: 1rem;
   line-height: 1.6;
-  color: var(--noema-black);
+  color: var(--noema-grey-dark-grey);
   background-color: var(--noema-white);
   margin: 0;
   padding: 0;
@@ -43,7 +85,150 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3, h4, h5, h6 {
+.bg-dots {
+  background-image: radial-gradient(circle, #dcddde 1px, transparent 1px);
+  background-size: 10px 10px;
+  background-repeat: repeat;
+}
+
+.bg-dots--sm {
+  background-image: radial-gradient(circle, #dcddde 0.5px, transparent 0.5px);
+  background-size: 6px 6px;
+}
+
+.bg-dots--lg {
+  background-image: radial-gradient(circle, #dcddde 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+
+.bg-dots--tight {
+  background-size: 6px 6px;
+}
+
+.bg-dots--loose {
+  background-size: 16px 16px;
+}
+
+.noema-navbar {
+  height: 150px;
+  background-color: var(--noema-grey-dark-grey);
+  display: flex;
+  align-items: end;
+}
+
+.noema-navbar__container {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  border-bottom: 1px solid var(--noema-white);
+  padding-bottom: var(--spacing-sm);
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.noema-navbar__logo {
+  display: flex;
+  align-items: center;
+}
+
+.noema-navbar__logo img {
+  height: 40px;
+  width: auto;
+}
+
+.noema-navbar__menu {
+  display: flex;
+  gap: var(--spacing-lg);
+  align-items: flex-end;
+}
+
+.noema-navbar__menu-btn {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--spacing-xs);
+  transition: opacity var(--transition-fast);
+}
+
+.noema-navbar__menu-btn img {
+  height: 24px;
+  width: auto;
+}
+
+.noema-navbar__menu-btn__square {
+  height: 0.65rem;
+  width: 0.45rem;
+  background-color: var(--noema-accent);
+  border-bottom-left-radius: 0.25rem;
+  transition:
+    transform var(--transition-base),
+    height var(--transition-base),
+    background-color var(--transition-base);
+}
+
+.bccmag {
+  display: inline-flex;
+  align-items: flex-end;
+  line-height: 1;
+}
+
+.bccmag__bcc {
+  font-size: 1.5rem;
+  font-family: var(--font-heading);
+  color: var(--noema-accent);
+  text-transform: uppercase;
+  line-height: 0.8;
+  transition:
+    color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.bccmag__mag {
+  font-size: 1rem;
+  text-transform: uppercase;
+  color: var(--noema-white);
+  font-family: var(--font-heading);
+  line-height: 0.8;
+  transition:
+    color var(--transition-base),
+    transform var(--transition-base);
+}
+
+/* Hover Effect 1: Geometric Expansion & shift */
+.hover-effect-1:hover .noema-navbar__menu-btn__square {
+  transform: rotate(180deg) scale(1.2);
+  background-color: var(--noema-white);
+}
+
+.hover-effect-1:hover .bccmag__mag {
+  color: var(--noema-accent);
+  transform: translateX(3px);
+}
+
+.hover-effect-1:hover .bccmag__bcc {
+  transform: translateX(1px);
+}
+
+/* Hover Effect 2: Color Flip & Vertical Bar */
+.hover-effect-2:hover .noema-navbar__menu-btn__square {
+  height: 2.2rem;
+  border-bottom-left-radius: 0;
+}
+
+.hover-effect-2:hover .bccmag__bcc {
+  color: var(--noema-white);
+}
+
+.hover-effect-2:hover .bccmag__mag {
+  color: var(--noema-accent);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   font-weight: 600;
   line-height: 1.2;
@@ -51,10 +236,18 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--noema-black);
 }
 
-h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
-h2 { font-size: clamp(2rem, 4vw, 3rem); }
-h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
-h4 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+h4 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
 
 p {
   margin-top: 0;
@@ -105,18 +298,108 @@ section {
   margin-right: auto;
 }
 
-.noema-hero {
-  min-height: 100vh;
+#hero {
+  padding: 0;
+}
+
+#heroCarousel .carousel-item img {
+  width: 100%;
+  height: auto;
+}
+
+#heroCarousel .carousel-control-prev,
+#heroCarousel .carousel-control-next {
+  width: 150px;
+  height: 100%;
+  top: 0;
+  bottom: 0;
+  transform: none;
+  background: transparent;
+  opacity: 1;
+  transition: all var(--transition-base);
+  cursor: pointer;
+}
+
+#heroCarousel .carousel-control-prev::before,
+#heroCarousel .carousel-control-next::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 100%;
+  transition: opacity var(--transition-base);
+}
+
+#heroCarousel .carousel-control-prev::before {
+  left: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.7), transparent);
+  opacity: 0.5;
+}
+
+#heroCarousel .carousel-control-next::before {
+  right: 0;
+  background: linear-gradient(to left, rgba(0, 0, 0, 0.7), transparent);
+  opacity: 0.5;
+}
+
+#heroCarousel .carousel-control-prev:hover::before,
+#heroCarousel .carousel-control-next:hover::before {
+  opacity: 0.85;
+}
+
+#heroCarousel .carousel-control-prev {
+  left: 0;
+}
+
+#heroCarousel .carousel-control-next {
+  right: 0;
+}
+
+#heroCarousel .carousel-control-prev-icon,
+#heroCarousel .carousel-control-next-icon {
+  background-image: none;
+  width: 60px;
+  height: 60px;
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--noema-grey-light);
-  position: relative;
+  transition: transform var(--transition-base);
 }
 
-.noema-hero__content {
-  text-align: center;
-  padding: var(--spacing-lg);
+#heroCarousel .carousel-control-prev:hover .carousel-control-prev-icon,
+#heroCarousel .carousel-control-next:hover .carousel-control-next-icon {
+  transform: scale(1.15);
+}
+
+#heroCarousel .carousel-control-prev-icon::after,
+#heroCarousel .carousel-control-next-icon::after {
+  content: "";
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-top: 5px solid var(--noema-white);
+  border-right: 5px solid var(--noema-white);
+  transition:
+    border-color var(--transition-base),
+    filter var(--transition-base);
+}
+
+#heroCarousel .carousel-control-prev-icon::after {
+  transform: rotate(-135deg);
+  margin-left: 15px;
+}
+
+#heroCarousel .carousel-control-next-icon::after {
+  transform: rotate(45deg);
+  margin-right: 15px;
+}
+
+#heroCarousel .carousel-control-prev:hover .carousel-control-prev-icon::after,
+#heroCarousel .carousel-control-next:hover .carousel-control-next-icon::after {
+  border-color: #ff6b35;
+  filter: drop-shadow(0 0 8px rgba(255, 107, 53, 0.6));
 }
 
 .noema-pillars {
@@ -165,7 +448,9 @@ section {
   padding: var(--spacing-md);
   border-radius: 8px;
   text-align: center;
-  transition: box-shadow var(--transition-base), transform var(--transition-base);
+  transition:
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
 }
 
 .noema-service-card:hover {
@@ -190,7 +475,9 @@ section {
   width: auto;
   filter: grayscale(100%);
   opacity: 0.7;
-  transition: filter var(--transition-base), opacity var(--transition-base);
+  transition:
+    filter var(--transition-base),
+    opacity var(--transition-base);
 }
 
 .noema-partners__grid img:hover {
@@ -241,15 +528,8 @@ section {
   section {
     padding: var(--spacing-md) 0;
   }
-  
+
   .noema-pillar {
     margin-bottom: var(--spacing-md);
-  }
-}
-
-@media (max-width: 575.98px) {
-  .noema-hero {
-    min-height: auto;
-    padding: var(--spacing-xl) 0;
   }
 }

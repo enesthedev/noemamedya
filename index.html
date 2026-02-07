@@ -1,89 +1,188 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="tr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Noema Medya - Yayıncılığı değer üreten bir güce dönüştürüyoruz. 2014'ten bu yana yayıncılık, sürdürülebilirlik raporları ve prodüksiyon hizmetleri.">
-  <meta name="author" content="Noema Medya">
-  
-  <meta property="og:title" content="Noema Medya">
-  <meta property="og:description" content="Yayıncılığı değer üreten bir güce dönüştürüyoruz.">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="tr_TR">
-  <meta name="twitter:card" content="summary_large_image">
-  
-  <title>Noema Medya | Yayıncılığı Değer Üreten Güç</title>
-  
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <link href="styles/bootstrap.5.3.8.min.css" rel="stylesheet">
-  <link href="styles/noema.css" rel="stylesheet">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Noema Medya - Yayıncılığı değer üreten bir güce dönüştürüyoruz. 2014'ten bu yana yayıncılık, sürdürülebilirlik raporları ve prodüksiyon hizmetleri."
+    />
+    <meta name="author" content="Noema Medya" />
 
-  <header id="header">
-    <nav class="navbar navbar-expand-lg">
-      <div class="container">
-        <a class="navbar-brand" href="#">
-          <span class="noema-brand">Noema Medya</span>
+    <meta property="og:title" content="Noema Medya" />
+    <meta
+      property="og:description"
+      content="Yayıncılığı değer üreten bir güce dönüştürüyoruz."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <title>Noema Medya - Yayıncılığı Değer Üreten Güç</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Anton&family=DM+Serif+Display:ital@0;1&family=Exo+2:ital,wght@0,100..900;1,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link href="styles/bootstrap.5.3.8.min.css" rel="stylesheet" />
+    <link href="styles/noema.css" rel="stylesheet" />
+  </head>
+  <body>
+    <header id="navbar" class="noema-navbar">
+      <nav class="container-sm noema-navbar__container">
+        <a href="#" class="noema-navbar__logo">
+          <img src="media/noema-medya.webp" alt="Noema Medya" />
         </a>
-      </div>
-    </nav>
-  </header>
+        <div class="noema-navbar__menu">
+          <!-- Hover Effect 1 -->
+          <a
+            href="#bcc-ecosystem"
+            class="noema-navbar__menu-btn hover-effect-1"
+          >
+            <span class="noema-navbar__menu-btn__square"></span>
+            <div class="bccmag">
+              <span class="bccmag__bcc">BCC</span>
+              <span class="bccmag__mag">mag</span>
+            </div>
+          </a>
 
-  <main>
-    <section id="hero" class="noema-hero" aria-label="Hero">
-      <div class="container-fluid px-0">
-        <div class="noema-hero__content">
+          <a href="#services" class="noema-navbar__menu-btn">
+            <img src="media/creative.png" alt="Creative" />
+          </a>
         </div>
-      </div>
-    </section>
+      </nav>
+    </header>
 
-    <section id="pillars" class="noema-pillars" aria-label="Business Pillars">
-      <div class="container">
-        <div class="row">
+    <main>
+      <section id="hero" aria-label="Hero">
+        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-indicators">
+            <button
+              type="button"
+              data-bs-target="#heroCarousel"
+              data-bs-slide-to="0"
+              class="active"
+              aria-current="true"
+              aria-label="Slide 1"
+            ></button>
+            <button
+              type="button"
+              data-bs-target="#heroCarousel"
+              data-bs-slide-to="1"
+              aria-current="true"
+              aria-label="Slide 2"
+            ></button>
+            <button
+              type="button"
+              data-bs-target="#heroCarousel"
+              data-bs-slide-to="2"
+              aria-current="true"
+              aria-label="Slide 3"
+            ></button>
+          </div>
+          <div class="carousel-inner">
+            <div class="carousel-item active">
+              <img
+                src="media/sliders/slider-1.jpeg"
+                class="d-block w-100"
+                alt="Yayıncılığı değer üreten bir güce dönüştürüyoruz"
+              />
+            </div>
+            <div class="carousel-item">
+              <img
+                src="media/sliders/slider-2.jpeg"
+                class="d-block w-100"
+                alt="Yayıncılığı değer üreten bir güce dönüştürüyoruz"
+              />
+            </div>
+            <div class="carousel-item">
+              <img
+                src="media/sliders/slider-3.jpeg"
+                class="d-block w-100"
+                alt="Yayıncılığı değer üreten bir güce dönüştürüyoruz"
+              />
+            </div>
+          </div>
+          <button
+            class="carousel-control-prev"
+            type="button"
+            data-bs-target="#heroCarousel"
+            data-bs-slide="prev"
+          >
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Geri</span>
+          </button>
+          <button
+            class="carousel-control-next"
+            type="button"
+            data-bs-target="#heroCarousel"
+            data-bs-slide="next"
+          >
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">İleri</span>
+          </button>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="bcc-ecosystem" class="noema-ecosystem" aria-label="BCC Ecosystem">
-      <div class="container-fluid">
-        <div class="container text-center">
+      <section
+        id="pillars"
+        class="noema-pillars g-dots bg-dots--lg"
+        aria-label="Business Pillars"
+      >
+        <div class="container">
+          <div class="row"></div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="bcc-network" class="noema-network" aria-label="BCC Network">
-      <div class="container">
-        <div class="row">
+      <section
+        id="bcc-ecosystem"
+        class="noema-ecosystem"
+        aria-label="BCC Ecosystem"
+      >
+        <div class="container-fluid">
+          <div class="container text-center"></div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section id="publishing" class="noema-publishing" aria-label="Publishing Model">
-      <div class="container">
-      </div>
-    </section>
+      <section id="bcc-network" class="noema-network" aria-label="BCC Network">
+        <div class="container">
+          <div class="row"></div>
+        </div>
+      </section>
 
-    <section id="services" class="noema-creative" aria-label="Creative Services">
-      <div class="container">
-      </div>
-    </section>
+      <section
+        id="publishing"
+        class="noema-publishing"
+        aria-label="Publishing Model"
+      >
+        <div class="container"></div>
+      </section>
 
-    <section id="partners" class="noema-partners" aria-label="Business Partners">
-      <div class="container">
-      </div>
-    </section>
-  </main>
+      <section
+        id="services"
+        class="noema-creative"
+        aria-label="Creative Services"
+      >
+        <div class="container"></div>
+      </section>
 
-  <footer id="contact" class="noema-footer">
-    <div class="container">
-    </div>
-  </footer>
+      <section
+        id="partners"
+        class="noema-partners"
+        aria-label="Business Partners"
+      >
+        <div class="container"></div>
+      </section>
+    </main>
 
-  <script src="scripts/bootstrap.5.3.8.bundle.min.js"></script>
-  <script src="scripts/noema.js"></script>
-</body>
+    <footer id="contact" class="noema-footer">
+      <div class="container"></div>
+    </footer>
+
+    <script src="scripts/bootstrap.5.3.8.bundle.min.js"></script>
+    <script src="scripts/noema.js"></script>
+  </body>
 </html>
