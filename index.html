@@ -37,7 +37,6 @@
           <img src="media/noema-medya.webp" alt="Noema Medya" />
         </a>
         <div class="noema-navbar__menu">
-          <!-- Hover Effect 1 -->
           <a
             href="#bcc-ecosystem"
             class="noema-navbar__menu-btn hover-effect-1"
@@ -49,91 +48,112 @@
             </div>
           </a>
 
-          <a href="#services" class="noema-navbar__menu-btn">
-            <img src="media/creative.png" alt="Creative" />
+          <a href="#services" class="noema-navbar__menu-btn hover-effect-1">
+            <span class="noema-navbar__menu-btn__square"></span>
+            <span class="navbar-creative">Creative</span>
           </a>
         </div>
       </nav>
     </header>
 
     <main>
-      <section id="hero" aria-label="Hero">
-        <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
-          <div class="carousel-indicators">
-            <button
-              type="button"
-              data-bs-target="#heroCarousel"
-              data-bs-slide-to="0"
-              class="active"
-              aria-current="true"
-              aria-label="Slide 1"
-            ></button>
-            <button
-              type="button"
-              data-bs-target="#heroCarousel"
-              data-bs-slide-to="1"
-              aria-current="true"
-              aria-label="Slide 2"
-            ></button>
-            <button
-              type="button"
-              data-bs-target="#heroCarousel"
-              data-bs-slide-to="2"
-              aria-current="true"
-              aria-label="Slide 3"
-            ></button>
-          </div>
-          <div class="carousel-inner">
-            <div class="carousel-item active">
-              <img
-                src="media/sliders/slider-1.jpeg"
-                class="d-block w-100"
-                alt="Yayıncılığı değer üreten bir güce dönüştürüyoruz"
-              />
-            </div>
-            <div class="carousel-item">
-              <img
-                src="media/sliders/slider-2.jpeg"
-                class="d-block w-100"
-                alt="Yayıncılığı değer üreten bir güce dönüştürüyoruz"
-              />
-            </div>
-            <div class="carousel-item">
-              <img
-                src="media/sliders/slider-3.jpeg"
-                class="d-block w-100"
-                alt="Yayıncılığı değer üreten bir güce dönüştürüyoruz"
-              />
+      <section class="hero" aria-label="Hero">
+        <div class="hero__background">
+          <img
+            src="media/noema-showdown.png"
+            alt="Noema Medya Ofis"
+            class="hero__bg-image"
+          />
+          <div class="hero__overlay"></div>
+        </div>
+        <div class="hero__content">
+          <div class="container">
+            <div class="hero__headline">
+              <h1 class="hero__title">
+                İş dünyası, iletişim ve yayıncılık
+                <br />ekseninde konumlanan
+              </h1>
+              <p class="hero__title-accent">medya ekosistemi...</p>
             </div>
           </div>
-          <button
-            class="carousel-control-prev"
-            type="button"
-            data-bs-target="#heroCarousel"
-            data-bs-slide="prev"
-          >
-            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">Geri</span>
-          </button>
-          <button
-            class="carousel-control-next"
-            type="button"
-            data-bs-target="#heroCarousel"
-            data-bs-slide="next"
-          >
-            <span class="carousel-control-next-icon" aria-hidden="true"></span>
-            <span class="visually-hidden">İleri</span>
-          </button>
+          <div class="hero__info-bar bg-dots">
+            <div class="container">
+              <div class="row">
+                <div class="col-lg-4">
+                  <div class="hero__info-box">
+                    <p>
+                      2014 yılında kurulan Noema Medya, iletişimi yalnızca bir
+                      üretim süreci değil, uzun vadeli bir yapı ve yaklaşım
+                      olarak ele alan bir çatı markadır.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-lg-4">
+                  <div class="hero__info-box">
+                    <p>
+                      Yayıncılık, içerik ve iletişim alanlarında geliştirdiği
+                      <strong>BCCMag</strong> ve
+                      <strong>Noema&Creative Content</strong> markalarıyla;
+                      strateji, editoryal bakış ve tasarım disiplinlerini aynı
+                      zeminde buluşturur.
+                    </p>
+                  </div>
+                </div>
+                <div class="col-lg-4">
+                  <div class="hero__info-box">
+                    <p>
+                      Noema Medya, oluşturduğu yayın platformları ve içerik
+                      modelleriyle, kurumlar ve profesyoneller için kalıcı değer
+                      üreten bir medya ekosistemi inşa eder.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
       <section
         id="pillars"
-        class="noema-pillars g-dots bg-dots--lg"
+        class="noema-pillars bg-dots"
         aria-label="Business Pillars"
       >
-        <div class="container">
-          <div class="row"></div>
+        <div class="noema-pillars__image-wrapper">
+          <img
+            src="media/blurry-library.png"
+            alt="BCCmag"
+            class="noema-pillars__hero-img"
+          />
+          <div class="noema-pillars__content-overlay">
+            <div class="container">
+              <div class="row align-items-center">
+                <div class="col-lg-6 noema-pillars__content">
+                  <p class="noema-pillars__subtitle">
+                    İŞ DÜNYASINA YENİ BİR BAKIŞ
+                  </p>
+                  <p class="noema-pillars__description">
+                    Senin gibi düşünen, üreten, sorgulayan, okuyan; ilham veren
+                    ve ilham arayanlar için yeni bir dergi ve yayın platformu...
+                  </p>
+                  <div class="bccmag bccmag--large">
+                    <span class="bccmag__bcc">BCC</span>
+                    <span class="bccmag__mag">mag</span>
+                  </div>
+                  <a href="mailto:info@bccmag.com" class="noema-pillars__email"
+                    >info@bccmag.com</a
+                  >
+                </div>
+                <div class="col-lg-6 noema-pillars__magazine">
+                  <img
+                    src="media/bccmag-dergi-kapak.png"
+                    alt="BCCmag Dergi Kapağı"
+                    class="noema-pillars__magazine-img"
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
