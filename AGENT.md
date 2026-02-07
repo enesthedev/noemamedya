@@ -1,25 +1,96 @@
 # Noema Agent Configuration
 
-> **Last Updated:** 2026-02-06
-> **Version:** 2.1.1
+> **Last Updated:** 2026-02-07
+> **Version:** 1.1.0
 > **Location:** `AGENT.md` (Root)
 
 ## 🎯 Project Summary
+
+**Noema Medya** is a single-page corporate landing website for a media and publishing company established in 2014. The project showcases business pillars, BCCmag ecosystem, creative services, and corporate partnerships. Built with **Bootstrap 5.3.8** and **semantic HTML** without any build mechanism.
+
+### Key Features
+
+- Single-page responsive landing page
+- Bootstrap 5.3.8 framework
+- Semantic HTML5 structure
+- No build tools or package managers required
+- Static deployment ready
 
 ## 📂 Context Structure (.agent/)
 
 | Directory/File | Description |
 |----------------|-------------|
 | `spec/requirement.md` | Project requirements, user stories, and goals |
-| `spec/design.md` | UI/UX guidelines, color palette, component hierarchy, and form structures |
+| `spec/design.md` | UI/UX guidelines, color palette, component hierarchy |
 | `spec/tasks.md` | Pending tasks (TODO), current work plan |
-| `wiki/architecture.md` | Technology stack, architectural decisions (Auth, i18n), folder structure |
-| `plans/` | Development phases and detailed analyses |
-| `links/resources.md` | Design references and resources |
+| `wiki/architecture.md` | Technology stack, folder structure, semantic patterns |
+| `plans/` | Development phases and implementation notes |
+| `links/resources.md` | Bootstrap documentation and design references |
+
+## 📁 Folder Structure
+
+```
+noema-medya/
+├── index.html              # Main single-page HTML
+├── styles/
+│   ├── bootstrap.5.3.8.min.css
+│   └── noema.css           # Custom styles (overrides & extensions)
+├── scripts/
+│   ├── bootstrap.5.3.8.bundle.min.js
+│   └── noema.js            # Custom interactions
+├── media/
+│   ├── noema-logo.png
+│   ├── bccmag-logo.png
+│   ├── creative-logo.png
+│   ├── hero/               # Hero section images
+│   ├── pillars/            # Business/Corporate/Communication images
+│   ├── services/           # Service icons and images
+│   └── partners/           # Partner logos
+├── fonts/                  # Custom fonts (if needed)
+├── AGENT.md
+├── DESIGN.pdf
+└── .agent/
+    ├── spec/
+    ├── wiki/
+    ├── plans/
+    ├── links/
+    └── workflows/
+```
 
 ## 📌 Coding Standards
+
+### HTML
+
+- Use semantic HTML5 elements (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`)
+- Each section must have a unique `id` for navigation anchors
+- All images must have descriptive `alt` attributes
+- Use `aria-*` attributes for accessibility
+- Indent with 2 spaces
+
+### CSS
+
+- Mobile-first responsive approach
+- Follow Bootstrap's existing naming conventions
+- Custom classes in `noema.css` prefixed with `noema-` or section-specific names
+- Use CSS custom properties for colors and spacing
+- Keep specificity low, leverage Bootstrap utilities when possible
+
+### JavaScript
+
+- Vanilla JS only (no jQuery)
+- Use `const` and `let`, avoid `var`
+- Event delegation where appropriate
+- Progressive enhancement approach
+
+### General
+
+- No comments in code (unless critical for complex logic)
+- English-only in documentation files
+- File names in lowercase with hyphens
 
 ## 🔄 Update History
 
 | Date | Change |
 |------|--------|
+| 2026-02-07 | Phase 1 complete: folder structure, Bootstrap 5.3.8 local, base HTML/CSS/JS |
+| 2026-02-07 | Initial project configuration based on DESIGN.pdf analysis |

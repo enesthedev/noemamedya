@@ -1,0 +1,255 @@
+:root {
+  --noema-black: #000000;
+  --noema-white: #FFFFFF;
+  --noema-accent: #E74C3C;
+  --noema-accent-dark: #C0392B;
+  --noema-grey-light: #F8F9FA;
+  --noema-grey-medium: #6C757D;
+  --noema-grey-dark: #343A40;
+
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Montserrat', system-ui, -apple-system, sans-serif;
+
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 2rem;
+  --spacing-lg: 4rem;
+  --spacing-xl: 6rem;
+
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--noema-black);
+  background-color: var(--noema-white);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 0;
+  color: var(--noema-black);
+}
+
+h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
+h2 { font-size: clamp(2rem, 4vw, 3rem); }
+h3 { font-size: clamp(1.5rem, 3vw, 2rem); }
+h4 { font-size: clamp(1.25rem, 2vw, 1.5rem); }
+
+p {
+  margin-top: 0;
+  margin-bottom: var(--spacing-sm);
+}
+
+a {
+  color: var(--noema-accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--noema-accent-dark);
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.noema-brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--noema-black);
+}
+
+section {
+  padding: var(--spacing-xl) 0;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: var(--spacing-lg);
+}
+
+.section-header h2 {
+  margin-bottom: var(--spacing-sm);
+}
+
+.section-header .lead {
+  font-size: 1.125rem;
+  color: var(--noema-grey-medium);
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.noema-hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--noema-grey-light);
+  position: relative;
+}
+
+.noema-hero__content {
+  text-align: center;
+  padding: var(--spacing-lg);
+}
+
+.noema-pillars {
+  background-color: var(--noema-white);
+}
+
+.noema-pillar {
+  text-align: center;
+  padding: var(--spacing-md);
+}
+
+.noema-pillar img {
+  margin-bottom: var(--spacing-md);
+  transition: transform var(--transition-base);
+}
+
+.noema-pillar:hover img {
+  transform: scale(1.02);
+}
+
+.noema-ecosystem {
+  background-color: var(--noema-accent);
+  color: var(--noema-white);
+  padding: var(--spacing-lg) 0;
+}
+
+.noema-ecosystem h2,
+.noema-ecosystem p {
+  color: var(--noema-white);
+}
+
+.noema-network {
+  background-color: var(--noema-grey-light);
+}
+
+.noema-publishing {
+  background-color: var(--noema-white);
+}
+
+.noema-creative {
+  background-color: var(--noema-grey-light);
+}
+
+.noema-service-card {
+  background-color: var(--noema-white);
+  padding: var(--spacing-md);
+  border-radius: 8px;
+  text-align: center;
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
+}
+
+.noema-service-card:hover {
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  transform: translateY(-4px);
+}
+
+.noema-partners {
+  background-color: var(--noema-white);
+}
+
+.noema-partners__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--spacing-lg);
+}
+
+.noema-partners__grid img {
+  height: 60px;
+  width: auto;
+  filter: grayscale(100%);
+  opacity: 0.7;
+  transition: filter var(--transition-base), opacity var(--transition-base);
+}
+
+.noema-partners__grid img:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+.noema-footer {
+  background-color: var(--noema-grey-dark);
+  color: var(--noema-white);
+  padding: var(--spacing-lg) 0;
+}
+
+.noema-footer h2 {
+  color: var(--noema-white);
+  font-size: 1.5rem;
+  margin-bottom: var(--spacing-md);
+}
+
+.noema-footer a {
+  color: var(--noema-white);
+}
+
+.noema-footer a:hover {
+  color: var(--noema-accent);
+}
+
+.noema-footer address {
+  font-style: normal;
+  margin-bottom: var(--spacing-md);
+}
+
+.noema-footer__copyright {
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.875rem;
+  color: var(--noema-grey-medium);
+}
+
+@media (max-width: 991.98px) {
+  section {
+    padding: var(--spacing-lg) 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  section {
+    padding: var(--spacing-md) 0;
+  }
+  
+  .noema-pillar {
+    margin-bottom: var(--spacing-md);
+  }
+}
+
+@media (max-width: 575.98px) {
+  .noema-hero {
+    min-height: auto;
+    padding: var(--spacing-xl) 0;
+  }
+}
