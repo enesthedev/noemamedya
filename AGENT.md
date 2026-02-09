@@ -92,6 +92,9 @@ noema-medya/
 
 | Date | Change |
 |------|--------|
+| 2026-02-09 | Added black overlay to Pillars background on tablet for better text readability |
+| 2026-02-09 | Refined Tablet/Mobile layout: Increased magazine image size (320px/240px) and text spacing |
+| 2026-02-09 | Enhanced Tablet layout: increased magazine size (260px) and vertical spacing |
 | 2026-02-09 | Optimized typography sizing for 'MAG' and 'Business View' subtitle across Laptop/Tablet/Mobile |
 | 2026-02-09 | Centered magazine image in Pillars section for tablet/mobile column layouts |
 | 2026-02-09 | Refactored Pillars section for improved Laptop/Tablet responsiveness (alignment fixes) |

@@ -720,12 +720,12 @@ section {
 
 .noema-pillars__bottom-bar {
   background-color: var(--noema-accent);
-  padding: var(--spacing-md) 0;
+  padding: var(--spacing-sm) 0;
 }
 
 .noema-pillars__bottom-bar p {
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 1.2rem;
   font-weight: 500;
   line-height: 1.5;
   color: var(--noema-white);
@@ -858,7 +858,7 @@ section {
   }
 
   .noema-pillars__description {
-    text-align: left;
+    text-align: justify;
     font-size: 1rem;
     color: rgba(255, 255, 255, 0.95);
   }
@@ -872,15 +872,27 @@ section {
 @media (max-width: 991.98px) {
   .noema-pillars__magazine {
     justify-content: center;
-    margin-top: var(--spacing-md);
+    margin-top: var(--spacing-lg);
+  }
+
+  .noema-pillars__content-overlay {
+    background-color: rgba(0, 0, 0, 0.6);
   }
 
   .noema-pillars__content {
     margin-bottom: 0;
   }
 
+  .noema-pillars__descriptions {
+    gap: var(--spacing-md);
+  }
+
+  .noema-pillars__bottom-bar p {
+    font-size: 1rem;
+  }
+
   .noema-pillars__magazine-img {
-    max-width: 200px;
+    max-width: 320px;
     margin: 0 auto;
   }
 }
@@ -911,6 +923,7 @@ section {
     font-size: 0.85rem;
     padding: 0 var(--spacing-xs);
     line-height: 1.4;
+    text-align: center;
   }
 
   .noema-pillars__content-overlay {
@@ -918,7 +931,7 @@ section {
   }
 
   .noema-pillars__magazine-img {
-    max-width: 200px;
+    max-width: 240px;
   }
 }
 
