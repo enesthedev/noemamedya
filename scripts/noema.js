@@ -3,7 +3,9 @@
 
   const init = function() {
     initSmoothScroll();
+    initSmoothScroll();
     initNavbarScroll();
+    initMagazineAnimation();
   };
 
   const initSmoothScroll = function() {
@@ -42,6 +44,26 @@
 
       lastScroll = currentScroll;
     }, { passive: true });
+  };
+
+  const initMagazineAnimation = function() {
+    const magazineImg = document.querySelector('.noema-pillars__magazine-img');
+    
+    if (!magazineImg) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.3,
+      rootMargin: '0px 0px -100px 0px'
+    });
+
+    observer.observe(magazineImg);
   };
 
   if (document.readyState === 'loading') {
