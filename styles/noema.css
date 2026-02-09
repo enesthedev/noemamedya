@@ -124,7 +124,7 @@
   --noema-grey-light: #f8f9fa;
   --noema-grey: #e2e3e4;
   --noema-grey-medium: #6c757d;
-  --noema-grey-dark: #343a40;
+  --noema-grey-dark: #808285;
   --noema-grey-dark-grey: #231f20;
 
   /* Fonts */
@@ -1475,8 +1475,99 @@ section {
 .noema-creative {
   background-color: var(--noema-grey-light);
 }
+/* Partners Marquee */
 .noema-partners {
-  background-color: var(--noema-white);
+  background-color: var(--noema-grey-dark);
+  padding: var(--spacing-md) 0;
+  overflow: hidden;
+}
+
+.partners-title {
+  font-family: var(--font-agressive);
+  color: var(--noema-white);
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  line-height: 1;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.marquee-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  margin-top: var(--spacing-md);
+  overflow: hidden;
+  /* Gradient Masks for Fade Effect */
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10%,
+    black 90%,
+    transparent
+  );
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  animation: marquee-scroll 120s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.partner-logo {
+  height: 100px; /* Increased from 50px */
+  width: auto;
+  object-fit: contain;
+  margin-right: var(--spacing-lg); /* Use margin instead of gap */
+  filter: grayscale(100%) opacity(0.6);
+  transition:
+    filter var(--transition-base),
+    transform var(--transition-base);
+  cursor: pointer;
+
+  /* Performance optimizations for smooth hover */
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0);
+}
+
+.partner-logo:hover {
+  filter: grayscale(0%) opacity(1);
+  transform: scale(1.1) translateZ(0);
+  z-index: 10;
+  position: relative;
+}
+
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* Mobile Adjustments */
+@media (max-width: 767.98px) {
+  .partner-logo {
+    height: 100px;
+    margin-right: var(--spacing-md);
+  }
+  .marquee-track {
+    animation-duration: 160s; /* Faster on mobile if needed */
+  }
 }
 
 .service-content h3 {

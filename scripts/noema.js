@@ -6,6 +6,7 @@
     initNavbarScroll();
     initMagazineAnimation();
     initCreativeCollageAnimation();
+    initPartnersMarquee();
   };
 
   const initSmoothScroll = function() {
@@ -84,6 +85,40 @@
     });
 
     observer.observe(collageWrapper);
+  };
+
+  const initPartnersMarquee = function() {
+    const marqueeTrack = document.getElementById('partners-marquee');
+    if (!marqueeTrack) return;
+
+    // List of brand images from media/brands/ directory
+    // Note: In a real backend environment, this list would be generated dynamically.
+    const brands = [
+      '1_TVQ.webp', '2_AKCANSA.webp', '3_AND.webp', '4_ASD.webp', '5_AVIVASA.webp',
+      '6_BAYER.webp', '7_BSH.webp', '8_CAYKUR.webp', '9_CELEBI.webp', '10_DFDS.webp',
+      '11_FKB.webp', '12_FNH.webp', '13_GGD.webp', '14_IDO.webp', '15_IPRAGAZ.webp',
+      '16_KONUTDER.webp', '17_KUVEYTTURK.webp', '18_MASTERCARD.webp', '19_METYX.webp',
+      '20_MNGKARGO.webp', '21_ONURAIR.webp', '22_OMUD.webp', '23_OPET.webp', '24_PHILIPS.webp',
+      '25_PINAR.webp', '26_SANKOENERJI.webp', '27_SP.webp', '28_TEKSAN.webp', '29_TRIPADVISOR.webp',
+      '30_TOG.webp', '31_UEDAS.webp', '32_ULUDAGENERJI.webp', '33_UNUCEF.webp', '34_YASED.webp', '35_TURYID.webp'
+    ];
+
+    // Function to create an image element
+    const createLogo = (filename) => {
+      const img = document.createElement('img');
+      img.src = `media/brands/${filename}`;
+      img.alt = filename.split('.')[0].split('_')[1] || 'Partner';
+      img.className = 'partner-logo';
+      img.loading = 'lazy';
+      return img;
+    };
+
+    // Append brands twice for seamless loop
+    const allBrands = [...brands, ...brands];
+    
+    allBrands.forEach(brand => {
+      marqueeTrack.appendChild(createLogo(brand));
+    });
   };
 
   if (document.readyState === 'loading') {
