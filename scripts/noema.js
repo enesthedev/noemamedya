@@ -55,12 +55,13 @@
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('animate-in');
-          observer.unobserve(entry.target);
+        } else {
+          entry.target.classList.remove('animate-in');
         }
       });
     }, {
-      threshold: 0.3,
-      rootMargin: '0px 0px -100px 0px'
+      threshold: 0.1,
+      rootMargin: '0px'
     });
 
     observer.observe(magazineImg);
