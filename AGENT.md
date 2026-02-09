@@ -92,6 +92,7 @@ noema-medya/
 
 | Date | Change |
 |------|--------|
+| 2026-02-09 | Converted Pillars bottom bar from link to div to enable text selection |
 | 2026-02-09 | Added black overlay to Pillars background on tablet for better text readability |
 | 2026-02-09 | Refined Tablet/Mobile layout: Increased magazine image size (320px/240px) and text spacing |
 | 2026-02-09 | Enhanced Tablet layout: increased magazine size (260px) and vertical spacing |
