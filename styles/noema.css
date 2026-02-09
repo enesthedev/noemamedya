@@ -1659,10 +1659,60 @@ section {
   margin-bottom: var(--spacing-md);
 }
 
-.noema-footer__copyright {
-  margin-top: var(--spacing-md);
-  padding-top: var(--spacing-md);
+/* Awards Section */
+.noema-awards {
+  /* Dot Pattern Background */
+  background-color: var(--noema-grey-light);
+  background-image: radial-gradient(#d1d1d1 1px, transparent 1px);
+  background-size: 20px 20px;
+  padding: var(--spacing-xl) 0;
+  min-height: 400px; /* Placeholder height */
+  display: flex;
+  align-items: center;
+}
+
+.section-title-agressive {
+  font-family: var(--font-agressive);
+  font-size: clamp(1.5rem, 2vw, 2rem); /* Matches .partners-title */
+  line-height: 1;
+  text-transform: uppercase;
+  margin-bottom: 0;
+}
+
+.text-accent {
+  color: var(--noema-accent);
+}
+
+/* Contact Section */
+.noema-contact-section {
+  background-color: var(--noema-black);
+  color: var(--noema-white);
+  padding: var(--spacing-xl) 0;
+}
+
+.contact-details {
+  font-family: var(--font-gotham);
+  font-size: 1rem; /* Adjusted opacity/size */
+  line-height: 1.6;
+}
+
+.contact-details p {
+  margin-bottom: 0.5rem; /* Tighter spacing */
+}
+
+.contact-map iframe {
+  filter: grayscale(100%);
+  border-radius: 0; /* Removed border radius */
+  transition: filter var(--transition-base);
+}
+
+.contact-map iframe:hover {
+  filter: grayscale(0%);
+}
+
+/* Footer (Minimal) */
+.noema-footer {
+  background-color: var(--noema-black);
+  padding: var(--spacing-md) 0;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
-  font-size: 0.875rem;
-  color: var(--noema-grey-medium);
 }
