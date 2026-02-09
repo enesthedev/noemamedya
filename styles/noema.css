@@ -1500,6 +1500,11 @@ section {
   will-change: transform;
 }
 
+.marquee-track.reverse {
+  animation-name: marquee-scroll-reverse;
+  margin-top: 2rem; /* Add spacing between marquees */
+}
+
 .marquee-track:hover {
   animation-play-state: paused;
 }
@@ -1534,6 +1539,15 @@ section {
   }
   100% {
     transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-scroll-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
   }
 }
 
@@ -1642,7 +1656,21 @@ section {
   padding: var(--spacing-xl) 0;
   min-height: 400px; /* Placeholder height */
   display: flex;
+  flex-direction: column; /* Stack title and content */
   align-items: center;
+}
+
+.award-img {
+  max-height: 380px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  transition: transform var(--transition-base);
+}
+
+.award-img:hover {
+  transform: scale(1.05);
 }
 
 .section-title-agressive {

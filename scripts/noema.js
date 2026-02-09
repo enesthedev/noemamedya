@@ -94,10 +94,10 @@
 
   // İş ortakları logoları için sonsuz kayan şerit (marquee) oluştur
   const initPartnersMarquee = function() {
-    const marqueeTrack = document.getElementById('partners-marquee');
-    if (!marqueeTrack) return;
+    const marqueeTrack1 = document.getElementById('partners-marquee-1');
+    const marqueeTrack2 = document.getElementById('partners-marquee-2');
+    if (!marqueeTrack1 || !marqueeTrack2) return;
 
-    // Marka logoları listesi (manuel tanımlı)
     const brands = [
       '1_TVQ.webp', '2_AKCANSA.webp', '3_AND.webp', '4_ASD.webp', '5_AVIVASA.webp',
       '6_BAYER.webp', '7_BSH.webp', '8_CAYKUR.webp', '9_CELEBI.webp', '10_DFDS.webp',
@@ -108,7 +108,6 @@
       '30_TOG.webp', '31_UEDAS.webp', '32_ULUDAGENERJI.webp', '33_UNUCEF.webp', '34_YASED.webp', '35_TURYID.webp'
     ];
 
-    // Logo görseli elementi oluşturan yardımcı fonksiyon
     const createLogo = (filename) => {
       const img = document.createElement('img');
       img.src = `media/brands/${filename}`;
@@ -118,11 +117,19 @@
       return img;
     };
 
-    // Kesintisiz döngü için listeyi iki kez ekle
-    const allBrands = [...brands, ...brands];
-    
-    allBrands.forEach(brand => {
-      marqueeTrack.appendChild(createLogo(brand));
+    const midpoint = Math.ceil(brands.length / 2);
+    const brandsFirst = brands.slice(0, midpoint);
+    const brandsSecond = brands.slice(midpoint);
+
+    const loopedFirst = [...brandsFirst, ...brandsFirst];
+    const loopedSecond = [...brandsSecond, ...brandsSecond];
+
+    loopedFirst.forEach(brand => {
+      marqueeTrack1.appendChild(createLogo(brand));
+    });
+
+    loopedSecond.forEach(brand => {
+      marqueeTrack2.appendChild(createLogo(brand));
     });
   };
 
