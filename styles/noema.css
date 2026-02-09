@@ -170,6 +170,14 @@ body {
   background-size: 6px 6px;
 }
 
+p {
+  transition: transform var(--transition-base);
+}
+
+p:hover {
+  transform: scale(1.02);
+}
+
 .bg-dots--lg {
   background-image: radial-gradient(circle, #dcddde 1.5px, transparent 1.5px);
   background-size: 14px 14px;
