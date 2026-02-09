@@ -93,10 +93,13 @@
   };
 
   // İş ortakları logoları için sonsuz kayan şerit (marquee) oluştur
+  // İş ortakları logoları için sonsuz kayan şerit (marquee) oluştur
   const initPartnersMarquee = function() {
     const marqueeTrack1 = document.getElementById('partners-marquee-1');
     const marqueeTrack2 = document.getElementById('partners-marquee-2');
-    if (!marqueeTrack1 || !marqueeTrack2) return;
+    const marqueeTrack3 = document.getElementById('partners-marquee-3');
+    
+    if (!marqueeTrack1 || !marqueeTrack2 || !marqueeTrack3) return;
 
     const brands = [
       '1_TVQ.webp', '2_AKCANSA.webp', '3_AND.webp', '4_ASD.webp', '5_AVIVASA.webp',
@@ -117,20 +120,27 @@
       return img;
     };
 
-    const midpoint = Math.ceil(brands.length / 2);
-    const brandsFirst = brands.slice(0, midpoint);
-    const brandsSecond = brands.slice(midpoint);
+    // Diziyi 3 eşit parçaya böl
+    const chunkSize = Math.ceil(brands.length / 3);
+    const brands1 = brands.slice(0, chunkSize);
+    const brands2 = brands.slice(chunkSize, chunkSize * 2);
+    const brands3 = brands.slice(chunkSize * 2);
 
-    const loopedFirst = [...brandsFirst, ...brandsFirst];
-    const loopedSecond = [...brandsSecond, ...brandsSecond];
+    // Her satır için logoları döngüsel olarak ekle (yeterli uzunluk için tekrarla)
+    // Marquee'nin pürüzsüz akması için görsel setini birkaç kez tekrarlıyoruz
+    const populateMarquee = (track, items) => {
+      // Animasyon hızını eleman sayısına göre eşitlemek için değişken tanımla
+      track.style.setProperty('--marquee-items', items.length);
 
-    loopedFirst.forEach(brand => {
-      marqueeTrack1.appendChild(createLogo(brand));
-    });
+      const loopedItems = [...items, ...items, ...items, ...items]; // 4x tekrar
+      loopedItems.forEach(brand => {
+        track.appendChild(createLogo(brand));
+      });
+    };
 
-    loopedSecond.forEach(brand => {
-      marqueeTrack2.appendChild(createLogo(brand));
-    });
+    populateMarquee(marqueeTrack1, brands1);
+    populateMarquee(marqueeTrack2, brands2);
+    populateMarquee(marqueeTrack3, brands3);
   };
 
   // DOM tamamen yüklendiğinde başlat
