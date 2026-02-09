@@ -111,9 +111,12 @@ Each section follows semantic HTML pattern:
 
 ### 2. Business Pillars
 
-- Three equal columns
-- Image + Title + Description
-- Pillars: Business, Corporate, Communication
+### 2. Business Pillars
+
+- **Layout**: Hero image background with content overlay
+- **Desktop/Laptop (≥992px)**: Side-by-side layout (Content Left, Magazine Image Right). Left-aligned text.
+- **Tablet/Mobile (<992px)**: Stacked layout (Content Top, Magazine Image Bottom). Left-aligned text, Centered magazine image.
+- **Components**: Background image, Text overlay, BCCmag Logo, Magazine cover image.
 
 ### 3. BCC Ecosystem Banner
 

@@ -92,5 +92,8 @@ noema-medya/
 
 | Date | Change |
 |------|--------|
+| 2026-02-09 | Optimized typography sizing for 'MAG' and 'Business View' subtitle across Laptop/Tablet/Mobile |
+| 2026-02-09 | Centered magazine image in Pillars section for tablet/mobile column layouts |
+| 2026-02-09 | Refactored Pillars section for improved Laptop/Tablet responsiveness (alignment fixes) |
 | 2026-02-07 | Phase 1 complete: folder structure, Bootstrap 5.3.8 local, base HTML/CSS/JS |
 | 2026-02-07 | Initial project configuration based on DESIGN.pdf analysis |

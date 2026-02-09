@@ -790,7 +790,7 @@ section {
   justify-content: flex-end;
 }
 
-@media (max-width: 1400px) {
+@media (max-width: 1440px) {
   .noema-pillars__image-wrapper {
     position: relative;
     display: block;
@@ -818,21 +818,19 @@ section {
   }
 
   .noema-pillars__content {
-    text-align: center;
-    margin-bottom: var(--spacing-lg);
-    padding: 0 var(--spacing-sm);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    text-align: left;
+    margin-bottom: 0;
+    padding: 0;
+    display: block;
   }
 
   .noema-pillars__magazine {
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
   }
 
   .bccmag--pillars {
-    justify-content: center;
+    justify-content: flex-start;
     flex-wrap: wrap;
     gap: 0.5rem;
     margin-bottom: var(--spacing-sm);
@@ -840,31 +838,50 @@ section {
   }
 
   .bccmag--pillars .bccmag__bcc {
-    font-size: 4rem;
+    font-size: clamp(3rem, 6vw, 4rem);
     -webkit-text-stroke: 2px var(--noema-accent);
+  }
+
+  .bccmag--pillars .bccmag__mag {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+    margin-bottom: 0.25rem;
+  }
+
+  .noema-pillars__subtitle {
+    font-size: 1.25rem;
   }
 
   .noema-pillars__descriptions {
     margin-top: var(--spacing-sm);
-    text-align: center;
+    text-align: left;
     max-width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    display: flex;
-    flex-direction: column;
-    gap: var(--spacing-sm);
   }
 
   .noema-pillars__description {
-    text-align: center;
-    font-size: 1.1rem;
+    text-align: left;
+    font-size: 1rem;
     color: rgba(255, 255, 255, 0.95);
   }
 
   .noema-pillars__magazine-img {
     max-width: 240px;
-    margin: 0 auto;
     display: block;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .noema-pillars__magazine {
+    justify-content: center;
+    margin-top: var(--spacing-md);
+  }
+
+  .noema-pillars__content {
+    margin-bottom: 0;
+  }
+
+  .noema-pillars__magazine-img {
+    max-width: 200px;
+    margin: 0 auto;
   }
 }
 
