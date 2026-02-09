@@ -110,9 +110,9 @@
   /* Renkler */
   --noema-black: #000000;
   --noema-white: #ffffff;
-  --noema-accent: #e74c3c;
+  --noema-accent: #ff4d1f;
   --noema-accent-dark: #c0392b;
-  --noema-grey-light: #f8f9fa;
+  --noema-grey-light: #242424;
   --noema-grey: #e2e3e4;
   --noema-grey-medium: #6c757d;
   --noema-grey-dark: #808285;
@@ -277,8 +277,8 @@ a:hover {
   height: var(--navbar-height-desktop);
   background-color: var(--noema-grey-dark-grey);
   display: flex;
-  align-items: center;
-  padding: 0 var(--navbar-padding-x);
+  align-items: end;
+  padding: var(--spacing-xs) var(--navbar-padding-x);
   position: relative;
   z-index: var(--z-index-navbar);
 }
@@ -286,7 +286,7 @@ a:hover {
 .noema-navbar__container {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: end;
   height: 100%;
   padding: 0;
   width: 100%;
@@ -295,6 +295,7 @@ a:hover {
 .noema-navbar__logo {
   display: flex;
   align-items: center;
+  margin-bottom: 2px;
 }
 
 .noema-navbar__logo img {
@@ -415,7 +416,7 @@ a:hover {
 @media (max-width: 767.98px) {
   .noema-navbar {
     height: var(--navbar-height-mobile);
-    padding: 0 var(--navbar-padding-x-mobile);
+    padding: var(--spacing-xs) var(--navbar-padding-x-mobile);
   }
   .noema-navbar__logo img {
     height: 28px;
@@ -1395,7 +1396,7 @@ section {
 @media (max-width: 767.98px) {
   .creative-header-pill {
     padding: 1rem;
-    border-radius: 20px 20px 0 0;
+    border-radius: 10px 10px 0 0;
   }
 
   .creative-header-pill h2 {
@@ -1496,7 +1497,7 @@ section {
   display: flex;
   width: max-content;
   align-items: center;
-  animation: marquee-scroll 120s linear infinite;
+  animation: marquee-scroll 90s linear infinite;
   will-change: transform;
 }
 
