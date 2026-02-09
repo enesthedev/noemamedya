@@ -968,7 +968,7 @@ section {
 /* BCC Focus Areas (Redesign) */
 .noema-bcc-focus {
   border-top: 5px solid var(--noema-accent);
-  border-bottom: 5px solid var(--noema-accent);
+  border-bottom: 10px solid var(--noema-accent);
   padding: var(--spacing-sm) 0;
   background-color: var(--noema-white);
 }
@@ -984,10 +984,15 @@ section {
   color: var(--noema-black);
   line-height: 1;
   letter-spacing: -1px;
+  transition: all 0.6s ease-in-out;
 }
 
 .bcc-focus-title span {
   color: var(--noema-accent);
+}
+
+.bcc-focus-title:hover {
+  transform: scale(1.05);
 }
 
 .bcc-focus-image {
@@ -1039,6 +1044,180 @@ section {
   .bcc-focus-image {
     height: 300px; /* Adjust height for mobile */
   }
+}
+
+.noema-bcc-ecosystem {
+  background-color: var(--noema-white);
+  padding-top: var(--spacing-sm); /* Significantly reduced top padding */
+  padding-bottom: var(--spacing-lg);
+  border-bottom: 1px solid var(--noema-grey-light); /* Optional separator */
+}
+
+.bcc-ecosystem-section {
+  margin-bottom: var(--spacing-sm); /* Further reduced margin */
+  padding-bottom: var(--spacing-sm);
+  border-bottom: 2px solid #000000; /* Separator */
+}
+
+.bcc-ecosystem-section:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* Big BCC Branding Header */
+.bcc-brand-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--spacing-sm); /* Minimized margin */
+  line-height: 1;
+  width: 100%; /* Ensure full width availability */
+}
+
+.bcc-text-large {
+  font-family: var(--font-freight-big-pro);
+  font-weight: 900;
+  font-size: clamp(3rem, 5vw, 5rem);
+  color: var(--noema-accent);
+  text-transform: uppercase;
+  -webkit-text-stroke: 2px var(--noema-accent);
+  letter-spacing: -1px;
+  line-height: 0.85; /* Tighter line height for stacking */
+}
+
+.bcc-sub-large {
+  font-family: var(--font-gotham);
+  font-weight: 800; /* Extra bold */
+  font-size: clamp(0.9rem, 1.8vw, 1.3rem); /* Slightly adjusted relative size */
+  color: var(--noema-black);
+  text-transform: uppercase;
+  letter-spacing: 0.4em; /* Significantly wide spacing to match BCC width loosely */
+  margin-top: 0.25rem;
+  margin-right: -0.4em; /* Compensate for the last letter's trailing space to center correctly */
+  text-align: center;
+}
+
+/* Network Icon Grid */
+/* Custom 8-column layout for large screens since Bootstrap defaults max out at 6 */
+@media (min-width: 992px) {
+  .row-cols-lg-8 > * {
+    flex: 0 0 auto;
+    width: 12.5%;
+  }
+}
+
+.icon-box {
+  text-align: center;
+  margin-bottom: var(--spacing-sm); /* Reduced margin */
+  padding: 0 var(--spacing-xs);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.icon-box img {
+  height: 60px; /* Adjust based on actual icon aspect ratio */
+  width: auto;
+  margin-bottom: var(--spacing-sm);
+  max-width: 100%;
+  object-fit: contain;
+  transition: transform var(--transition-base);
+}
+
+.icon-box p {
+  font-family: var(--font-gotham);
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--noema-grey-dark);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.icon-box:hover img {
+  transform: scale(1.1);
+}
+
+/* Social Section */
+.social-links {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--spacing-sm); /* Reduced gap */
+}
+
+.social-website {
+  font-family: var(--font-gotham);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--noema-black);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.social-website:hover {
+  color: var(--noema-accent);
+}
+
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: var(--spacing-sm);
+  flex-wrap: wrap;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--noema-black); /* Default currentColor */
+  transition:
+    color var(--transition-base),
+    transform var(--transition-base);
+}
+
+.social-icon svg,
+.social-icon img {
+  width: 100%;
+  height: 100%;
+  fill: currentColor; /* Enforce currentColor */
+}
+
+/* Specific fix if using img tags for svgs that are not inlined, they won't respect currentColor easily without masking or filter. 
+   Assuming inline SVG or mask approach. 
+   If using <img> with .svg source, we can use filter for hover.
+*/
+.social-icon img.svg-icon {
+  /* No-op if inline svg used. If img tag: */
+  filter: grayscale(100%) brightness(0); /* Black */
+}
+
+.social-icon:hover {
+  color: var(--noema-accent);
+  transform: translateY(-3px);
+}
+
+.social-icon:hover img.svg-icon {
+  filter: none; /* Reset if colored, or use specific sepia/saturate/hue-rotate for orange */
+  /* Better to use mask for pure color control on img tags */
+  filter: invert(41%) sepia(62%) saturate(1637%) hue-rotate(334deg)
+    brightness(91%) contrast(92%); /* Approximate #e74c3c using filter generator */
+}
+
+.brand-spaced {
+  font-family: var(--font-gotham);
+  font-weight: 400;
+  font-size: 1rem;
+  letter-spacing: 0.8em;
+  text-transform: lowercase;
+  color: var(--noema-grey-dark);
+  margin-left: 0.8em; /* Offset for visual center due to letter-spacing */
 }
 
 /* Services & Ecosystem */
