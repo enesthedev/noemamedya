@@ -1,13 +1,4 @@
-/* ==========================================================================
-   NOEMA MEDYA - MAIN STYLESHEET
-   Version: 2.0.1
-   ========================================================================== */
-
-/* ==========================================================================
-   1. CONFIGURATION
-   ========================================================================== */
-
-/* Font Definitions */
+/* Yazı Tipi Tanımlamaları */
 @font-face {
   font-family: "FreightBigPro";
   src: url("../fonts/Freight Big Pro/Freight Big Pro Black.otf")
@@ -114,9 +105,9 @@
   font-display: swap;
 }
 
-/* Variables */
+/* Değişken Tanımlamaları */
 :root {
-  /* Colors */
+  /* Renkler */
   --noema-black: #000000;
   --noema-white: #ffffff;
   --noema-accent: #e74c3c;
@@ -127,7 +118,7 @@
   --noema-grey-dark: #808285;
   --noema-grey-dark-grey: #231f20;
 
-  /* Fonts */
+  /* Yazı Tipleri */
   --font-gotham: "Gotham", sans-serif;
   --font-mestiza: "DM Serif Display", serif;
   --font-freight: "Abril Fatface", serif;
@@ -136,21 +127,21 @@
   --font-agressive: "Agressive", sans-serif;
   --font-clan: "FFClanPro", sans-serif;
 
-  /* Aliases */
+  /* Tipografi */
   --font-heading: var(--font-freight);
   --font-subheading: var(--font-mestiza);
   --font-body: var(--font-gotham);
   --font-tech: var(--font-petro);
   --font-display: var(--font-agressive);
 
-  /* Spacing */
+  /* Hizalama */
   --spacing-xs: 0.5rem;
   --spacing-sm: 1rem;
   --spacing-md: 2rem;
   --spacing-lg: 4rem;
   --spacing-xl: 6rem;
 
-  /* Layout */
+  /* Şablon */
   --navbar-height-desktop: 100px;
   --navbar-height-tablet: 70px;
   --navbar-height-mobile: 60px;
@@ -158,13 +149,13 @@
   --navbar-padding-x-mobile: var(--spacing-sm);
   --container-max-width: 1440px;
 
-  /* Transitions */
+  /* Geçişler */
   --transition-fast: 0.2s ease;
   --transition-base: 0.3s ease;
   --transition-slow: 0.5s ease;
   --transition-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-  /* Z-Index */
+  /* Y Ekseninde Pozisyonlama */
   --z-index-back: -1;
   --z-index-base: 1;
   --z-index-content: 10;
@@ -173,10 +164,7 @@
   --z-index-modal: 1000;
 }
 
-/* ==========================================================================
-   2. BASE & RESET
-   ========================================================================== */
-
+/* Varsayılan Stilleri Sıfırlama */
 *,
 *::before,
 *::after {
@@ -206,10 +194,7 @@ img {
   display: block;
 }
 
-/* ==========================================================================
-   3. TYPOGRAPHY
-   ========================================================================== */
-
+/* Tipografi */
 h1,
 h2,
 h3,
@@ -263,10 +248,7 @@ a:hover {
   color: var(--noema-black);
 }
 
-/* ==========================================================================
-   4. UTILITIES
-   ========================================================================== */
-
+/* Yardımcılar */
 .bg-dots {
   background-image: radial-gradient(circle, #dcddde 1px, transparent 1px);
   background-size: 10px 10px;
@@ -290,11 +272,7 @@ a:hover {
   background-size: 16px 16px;
 }
 
-/* ==========================================================================
-   5. COMPONENTS
-   ========================================================================== */
-
-/* Navbar */
+/* Üst kısım */
 .noema-navbar {
   height: var(--navbar-height-desktop);
   background-color: var(--noema-grey-dark-grey);
@@ -456,7 +434,7 @@ a:hover {
   }
 }
 
-/* Hero */
+/* Poster alanı */
 .hero {
   position: relative;
   width: 100%;
@@ -571,7 +549,7 @@ a:hover {
   }
 }
 
-/* Sections */
+/* Bölümler */
 section {
   padding: var(--spacing-xl) 0;
 }
@@ -605,7 +583,7 @@ section {
   }
 }
 
-/* Carousel */
+/* Kayan Resimler */
 #slider {
   padding: 0;
 }
@@ -988,7 +966,7 @@ section {
   }
 }
 
-/* BCC Focus Areas (Redesign) */
+/* BCC Odak Kısımları */
 .noema-bcc-focus {
   border-top: 5px solid var(--noema-accent);
   border-bottom: 10px solid var(--noema-accent);
