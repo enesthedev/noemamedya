@@ -3,9 +3,9 @@
 
   const init = function() {
     initSmoothScroll();
-    initSmoothScroll();
     initNavbarScroll();
     initMagazineAnimation();
+    initCreativeCollageAnimation();
   };
 
   const initSmoothScroll = function() {
@@ -65,6 +65,25 @@
     });
 
     observer.observe(magazineImg);
+  };
+
+  const initCreativeCollageAnimation = function() {
+    const collageWrapper = document.querySelector('.creative-collage');
+    
+    if (!collageWrapper) return;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-in');
+        }
+      });
+    }, {
+      threshold: 0.2, // Trigger when 20% visible
+      rootMargin: '0px'
+    });
+
+    observer.observe(collageWrapper);
   };
 
   if (document.readyState === 'loading') {
