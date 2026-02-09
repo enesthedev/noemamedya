@@ -1,6 +1,7 @@
 (function() {
   'use strict';
 
+  // Sayfa yüklendiğinde tüm fonksiyonları başlat
   const init = function() {
     initSmoothScroll();
     initNavbarScroll();
@@ -9,6 +10,7 @@
     initPartnersMarquee();
   };
 
+  // Navigasyon linklerine tıklandığında yumuşak kaydırma efekti ekle
   const initSmoothScroll = function() {
     document.querySelectorAll('a[href^="#"]').forEach(function(anchor) {
       anchor.addEventListener('click', function(e) {
@@ -27,6 +29,7 @@
     });
   };
 
+  // Sayfa aşağı kaydırıldığında navbar görünümünü güncelle
   const initNavbarScroll = function() {
     const navbar = document.querySelector('.navbar');
     if (!navbar) return;
@@ -47,6 +50,7 @@
     }, { passive: true });
   };
 
+  // Dergi görseli ekrana girdiğinde animasyonu tetikle
   const initMagazineAnimation = function() {
     const magazineImg = document.querySelector('.noema-pillars__magazine-img');
     
@@ -68,6 +72,7 @@
     observer.observe(magazineImg);
   };
 
+  // Creative bölümündeki kolaj görseli için giriş animasyonu
   const initCreativeCollageAnimation = function() {
     const collageWrapper = document.querySelector('.creative-collage');
     
@@ -80,19 +85,19 @@
         }
       });
     }, {
-      threshold: 0.2, // Trigger when 20% visible
+      threshold: 0.2, // Görselin %20'si göründüğünde başlat
       rootMargin: '0px'
     });
 
     observer.observe(collageWrapper);
   };
 
+  // İş ortakları logoları için sonsuz kayan şerit (marquee) oluştur
   const initPartnersMarquee = function() {
     const marqueeTrack = document.getElementById('partners-marquee');
     if (!marqueeTrack) return;
 
-    // List of brand images from media/brands/ directory
-    // Note: In a real backend environment, this list would be generated dynamically.
+    // Marka logoları listesi (manuel tanımlı)
     const brands = [
       '1_TVQ.webp', '2_AKCANSA.webp', '3_AND.webp', '4_ASD.webp', '5_AVIVASA.webp',
       '6_BAYER.webp', '7_BSH.webp', '8_CAYKUR.webp', '9_CELEBI.webp', '10_DFDS.webp',
@@ -103,7 +108,7 @@
       '30_TOG.webp', '31_UEDAS.webp', '32_ULUDAGENERJI.webp', '33_UNUCEF.webp', '34_YASED.webp', '35_TURYID.webp'
     ];
 
-    // Function to create an image element
+    // Logo görseli elementi oluşturan yardımcı fonksiyon
     const createLogo = (filename) => {
       const img = document.createElement('img');
       img.src = `media/brands/${filename}`;
@@ -113,7 +118,7 @@
       return img;
     };
 
-    // Append brands twice for seamless loop
+    // Kesintisiz döngü için listeyi iki kez ekle
     const allBrands = [...brands, ...brands];
     
     allBrands.forEach(brand => {
@@ -121,6 +126,7 @@
     });
   };
 
+  // DOM tamamen yüklendiğinde başlat
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
