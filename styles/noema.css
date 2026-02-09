@@ -1286,17 +1286,25 @@ section {
 .service-item {
   display: flex;
   gap: var(--spacing-md);
+  margin-bottom: var(--spacing-xs);
   align-items: flex-start;
   padding: var(--spacing-md);
   /* Simple clean card style */
+  background-color: transparent; /* Default */
   transition:
     transform var(--transition-base),
-    background var(--transition-base);
+    background var(--transition-base),
+    box-shadow var(--transition-base);
+}
+
+.service-item:nth-child(odd) {
+  background-color: var(--noema-white);
+  /* Optional: faint border or shadow for white items if needed to distinguish from grey bg */
 }
 
 .service-item:hover {
-  transform: translateY(-5px);
   background: var(--noema-white);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05); /* Restore slight shadow on hover */
   border-color: transparent;
 }
 
@@ -1319,19 +1327,19 @@ section {
 /* Collage Image Animation */
 @keyframes periodic-rotate {
   0% {
-    transform: translateY(-50%) rotate(0deg);
+    transform: translateY(-50%) rotate(0deg) scale(1.1);
   }
   25% {
-    transform: translateY(-50%) rotate(2deg);
+    transform: translateY(-50%) rotate(2deg) scale(1.1);
   }
   50% {
-    transform: translateY(-50%) rotate(0deg);
+    transform: translateY(-50%) rotate(0deg) scale(1.1);
   }
   75% {
-    transform: translateY(-50%) rotate(-2deg);
+    transform: translateY(-50%) rotate(-2deg) scale(1.1);
   }
   100% {
-    transform: translateY(-50%) rotate(0deg);
+    transform: translateY(-50%) rotate(0deg) scale(1.1);
   }
 }
 
@@ -1361,17 +1369,15 @@ section {
   position: absolute;
   top: 50%;
   left: -15%;
-  transform: translateY(-50%);
+  transform: translateY(-50%) scale(1.1);
   z-index: 10;
   transition: transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1); /* Bouncy transition */
-
-  /* Initial load animation or subtle movement */
   animation: periodic-rotate 10s infinite ease-in-out;
 }
 
 .creative-collage:hover img {
   /* On hover: Scale up and rotate slightly */
-  transform: translateY(-50%) scale(1.1) rotate(5deg);
+  transform: translateY(-50%) scale(1.2) rotate(5deg);
   animation: none; /* Pause periodic animation on interaction */
   z-index: 15;
 }
