@@ -255,6 +255,10 @@ p:hover {
     transform var(--transition-base);
 }
 
+.bccmag:hover {
+  transform: scale(1.02);
+}
+
 .bccmag__bcc {
   font-size: 1.5rem;
   font-family: var(--font-freight-big-pro);
