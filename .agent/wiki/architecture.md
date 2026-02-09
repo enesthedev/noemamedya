@@ -134,10 +134,11 @@ noema-medya/
 
 ### Layers
 
-1. **CSS Custom Properties** - Colors, spacing, typography
-2. **Base Overrides** - Bootstrap variable overrides
-3. **Component Styles** - Section-specific styles
-4. **Utilities** - Custom utility classes
+1. **Configuration** - Font definitions and CSS variables (Colors, Typography, Spacing, Layout, Z-Index)
+2. **Base & Reset** - Global resets and root element settings
+3. **Typography** - Global heading and text styles
+4. **Utilities** - Helper classes and background patterns
+5. **Components** - Component-specific styles (Navbar, Hero, Pillars, etc.) with co-located media queries
 
 ### Naming Convention
 

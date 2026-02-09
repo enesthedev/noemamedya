@@ -22,7 +22,7 @@
 - [x] Download Bootstrap files
 - [x] Create base HTML template
 - [ ] Implement Hero section
-- [ ] Implement Business Pillars section
+- [x] Implement Business Pillars section (Redesigned Grid Layout)
 
 ### Blockers
 

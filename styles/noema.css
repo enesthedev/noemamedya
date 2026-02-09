@@ -1,3 +1,13 @@
+/* ==========================================================================
+   NOEMA MEDYA - MAIN STYLESHEET
+   Version: 2.0.1
+   ========================================================================== */
+
+/* ==========================================================================
+   1. CONFIGURATION
+   ========================================================================== */
+
+/* Font Definitions */
 @font-face {
   font-family: "FreightBigPro";
   src: url("../fonts/Freight Big Pro/Freight Big Pro Black.otf")
@@ -96,7 +106,9 @@
   font-display: swap;
 }
 
+/* Variables */
 :root {
+  /* Colors */
   --noema-black: #000000;
   --noema-white: #ffffff;
   --noema-accent: #e74c3c;
@@ -106,6 +118,7 @@
   --noema-grey-dark: #343a40;
   --noema-grey-dark-grey: #231f20;
 
+  /* Fonts */
   --font-gotham: "Gotham", sans-serif;
   --font-mestiza: "DM Serif Display", serif;
   --font-freight: "Abril Fatface", serif;
@@ -114,28 +127,46 @@
   --font-agressive: "Anton", sans-serif;
   --font-clan: "FFClanPro", sans-serif;
 
+  /* Aliases */
   --font-heading: var(--font-freight);
   --font-subheading: var(--font-mestiza);
   --font-body: var(--font-gotham);
   --font-tech: var(--font-petro);
   --font-display: var(--font-agressive);
 
+  /* Spacing */
   --spacing-xs: 0.5rem;
   --spacing-sm: 1rem;
   --spacing-md: 2rem;
   --spacing-lg: 4rem;
   --spacing-xl: 6rem;
 
-  --transition-fast: 0.2s ease;
-  --transition-base: 0.3s ease;
-  --transition-slow: 0.5s ease;
-
+  /* Layout */
   --navbar-height-desktop: 100px;
   --navbar-height-tablet: 70px;
   --navbar-height-mobile: 60px;
   --navbar-padding-x: var(--spacing-md);
   --navbar-padding-x-mobile: var(--spacing-sm);
+  --container-max-width: 1440px;
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  --transition-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Z-Index */
+  --z-index-back: -1;
+  --z-index-base: 1;
+  --z-index-content: 10;
+  --z-index-overlay: 20;
+  --z-index-navbar: 100;
+  --z-index-modal: 1000;
 }
+
+/* ==========================================================================
+   2. BASE & RESET
+   ========================================================================== */
 
 *,
 *::before,
@@ -145,6 +176,7 @@
 
 html {
   scroll-behavior: smooth;
+  font-size: 16px;
 }
 
 body {
@@ -159,6 +191,73 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   3. TYPOGRAPHY
+   ========================================================================== */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  margin-top: 0;
+  color: var(--noema-black);
+}
+
+h1 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+}
+h2 {
+  font-size: clamp(2rem, 4vw, 3rem);
+}
+h3 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+h4 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: var(--spacing-sm);
+  transition: transform var(--transition-base);
+}
+
+p:hover {
+  transform: scale(1.02);
+}
+
+a {
+  color: var(--noema-accent);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--noema-accent-dark);
+}
+
+.noema-brand {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 1.5rem;
+  color: var(--noema-black);
+}
+
+/* ==========================================================================
+   4. UTILITIES
+   ========================================================================== */
+
 .bg-dots {
   background-image: radial-gradient(circle, #dcddde 1px, transparent 1px);
   background-size: 10px 10px;
@@ -170,14 +269,6 @@ body {
   background-size: 6px 6px;
 }
 
-p {
-  transition: transform var(--transition-base);
-}
-
-p:hover {
-  transform: scale(1.02);
-}
-
 .bg-dots--lg {
   background-image: radial-gradient(circle, #dcddde 1.5px, transparent 1.5px);
   background-size: 14px 14px;
@@ -186,17 +277,23 @@ p:hover {
 .bg-dots--tight {
   background-size: 6px 6px;
 }
-
 .bg-dots--loose {
   background-size: 16px 16px;
 }
 
+/* ==========================================================================
+   5. COMPONENTS
+   ========================================================================== */
+
+/* Navbar */
 .noema-navbar {
   height: var(--navbar-height-desktop);
   background-color: var(--noema-grey-dark-grey);
   display: flex;
   align-items: center;
   padding: 0 var(--navbar-padding-x);
+  position: relative;
+  z-index: var(--z-index-navbar);
 }
 
 .noema-navbar__container {
@@ -205,6 +302,7 @@ p:hover {
   align-items: center;
   height: 100%;
   padding: 0;
+  width: 100%;
 }
 
 .noema-navbar__logo {
@@ -228,6 +326,7 @@ p:hover {
   flex-direction: row;
   align-items: center;
   gap: var(--spacing-xs);
+  cursor: pointer;
 }
 
 .noema-navbar__menu-btn img {
@@ -244,6 +343,10 @@ p:hover {
     transform var(--transition-base),
     height var(--transition-base),
     background-color var(--transition-base);
+}
+
+.hover-effect-1:hover .noema-navbar__menu-btn__square {
+  transform: rotate(180deg);
 }
 
 .bccmag {
@@ -278,10 +381,6 @@ p:hover {
   font-weight: 900;
 }
 
-.hover-effect-1:hover .noema-navbar__menu-btn__square {
-  transform: rotate(180deg);
-}
-
 .navbar-creative {
   font-family: var(--font-gotham);
   font-size: 0.85rem;
@@ -292,7 +391,7 @@ p:hover {
   letter-spacing: 1px;
   line-height: 1;
   position: relative;
-  top: 3px; /* Push down to align with MAG baseline */
+  top: 3px;
   transition:
     color var(--transition-base),
     transform var(--transition-base);
@@ -300,63 +399,41 @@ p:hover {
 
 .hover-effect-1:hover .navbar-creative,
 .hover-effect-1:hover .bccmag {
-  transform: scale(1.05) translateY(-2px); /* Maintain hover lift but adjust for new position */
+  transform: scale(1.05) translateY(-2px);
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  line-height: 1.2;
-  margin-top: 0;
-  color: var(--noema-black);
+@media (max-width: 991.98px) {
+  .noema-navbar {
+    height: var(--navbar-height-tablet);
+  }
+  .noema-navbar__menu {
+    gap: var(--spacing-md);
+  }
 }
 
-h1 {
-  font-size: clamp(2.5rem, 5vw, 4rem);
-}
-h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
-}
-h3 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
-}
-h4 {
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
-}
-
-p {
-  margin-top: 0;
-  margin-bottom: var(--spacing-sm);
-}
-
-a {
-  color: var(--noema-accent);
-  text-decoration: none;
-  transition: color var(--transition-fast);
+@media (max-width: 767.98px) {
+  .noema-navbar {
+    height: var(--navbar-height-mobile);
+    padding: 0 var(--navbar-padding-x-mobile);
+  }
+  .noema-navbar__logo img {
+    height: 28px;
+  }
+  .noema-navbar__menu {
+    gap: var(--spacing-sm);
+  }
+  .bccmag__bcc {
+    font-size: 1.25rem;
+  }
+  .bccmag__mag {
+    font-size: 0.875rem;
+  }
+  .navbar-creative {
+    font-size: 0.875rem;
+  }
 }
 
-a:hover {
-  color: var(--noema-accent-dark);
-}
-
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
-}
-
-.noema-brand {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 1.5rem;
-  color: var(--noema-black);
-}
-
+/* Hero */
 .hero {
   position: relative;
   width: 100%;
@@ -432,87 +509,46 @@ img {
 }
 
 @media (max-width: 991.98px) {
-  .noema-navbar {
-    height: var(--navbar-height-tablet);
-  }
-
-  .noema-navbar__menu {
-    gap: var(--spacing-md);
-  }
-
   .hero {
     min-height: auto;
   }
-
   .hero__content {
     min-height: auto;
     padding-top: 120px;
   }
-
   .hero__headline {
     padding: var(--spacing-md) 0;
   }
-
   .hero__info-box {
     margin-bottom: var(--spacing-md);
   }
-
   .hero__info-box:last-child {
     margin-bottom: 0;
   }
 }
 
 @media (max-width: 767.98px) {
-  .noema-navbar {
-    height: var(--navbar-height-mobile);
-    padding: 0 var(--navbar-padding-x-mobile);
-  }
-
-  .noema-navbar__logo img {
-    height: 28px;
-  }
-
-  .noema-navbar__menu {
-    gap: var(--spacing-sm);
-  }
-
-  .bccmag__bcc {
-    font-size: 1.25rem;
-  }
-
-  .bccmag__mag {
-    font-size: 0.875rem;
-  }
-
-  .navbar-creative {
-    font-size: 0.875rem;
-  }
-
   .hero-info__box {
     margin-bottom: var(--spacing-sm);
   }
-
   .hero-info__box:last-child {
     margin-bottom: 0;
   }
-
   .hero-info__box p {
     font-size: 0.875rem;
   }
-
   .hero__content {
     padding-top: 100px;
   }
-
   .hero__title {
     font-size: 1.5rem;
   }
-
   .hero__title-accent {
     font-size: 2.5rem;
   }
 }
 
+/* Sections */
 section {
   padding: var(--spacing-xl) 0;
 }
@@ -534,6 +570,19 @@ section {
   margin-right: auto;
 }
 
+@media (max-width: 991.98px) {
+  section {
+    padding: var(--spacing-lg) 0;
+  }
+}
+
+@media (max-width: 767.98px) {
+  section {
+    padding: var(--spacing-md) 0;
+  }
+}
+
+/* Carousel */
 #slider {
   padding: 0;
 }
@@ -548,7 +597,6 @@ section {
     max-height: 80vh;
     overflow: hidden;
   }
-
   #heroCarousel .carousel-item img {
     height: 80vh;
     object-fit: cover;
@@ -598,7 +646,6 @@ section {
 #heroCarousel .carousel-control-prev {
   left: 0;
 }
-
 #heroCarousel .carousel-control-next {
   right: 0;
 }
@@ -609,7 +656,7 @@ section {
   width: 60px;
   height: 60px;
   position: relative;
-  z-index: 1;
+  z-index: var(--z-index-base);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -652,7 +699,7 @@ section {
 
 .noema-pillars {
   position: relative;
-  padding: 0px 0px var(--spacing-lg) 0px;
+  padding: 0px 0px 0px 0px;
   overflow: hidden;
   background-color: var(--noema-white);
 }
@@ -680,7 +727,12 @@ section {
 
 .noema-pillars__content {
   color: var(--noema-white);
-  z-index: 1;
+  z-index: var(--z-index-base);
+  text-align: left;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
 }
 
 .noema-pillars__subtitle {
@@ -695,6 +747,8 @@ section {
 
 .bccmag--pillars {
   margin-bottom: var(--spacing-sm);
+  display: flex;
+  justify-content: flex-end;
 }
 
 .bccmag--pillars .bccmag__bcc {
@@ -749,7 +803,7 @@ section {
   display: flex;
   justify-content: center;
   align-items: center;
-  z-index: 1;
+  z-index: var(--z-index-base);
 }
 
 .noema-pillars__magazine-img {
@@ -759,7 +813,7 @@ section {
   opacity: 0;
   transform: scale(0.5) rotate(-15deg);
   transition:
-    transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.8s var(--transition-bounce),
     opacity 0.8s ease-out;
   cursor: pointer;
 }
@@ -789,19 +843,6 @@ section {
   }
 }
 
-.noema-pillars__content {
-  text-align: left;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-}
-
-.noema-pillars__magazine {
-  display: flex;
-  justify-content: flex-end;
-}
-
 @media (max-width: 1440px) {
   .noema-pillars__image-wrapper {
     position: relative;
@@ -810,7 +851,6 @@ section {
     height: auto;
     overflow: hidden;
   }
-
   .noema-pillars__hero-img {
     position: absolute;
     top: 0;
@@ -819,28 +859,24 @@ section {
     height: 100%;
     object-fit: cover;
     object-position: center;
-    z-index: 1;
+    z-index: var(--z-index-base);
   }
-
   .noema-pillars__content-overlay {
     position: relative;
-    z-index: 2;
+    z-index: var(--z-index-overlay);
     padding: var(--spacing-lg) 0;
     width: 100%;
   }
-
   .noema-pillars__content {
     text-align: left;
     margin-bottom: 0;
     padding: 0;
     display: block;
   }
-
   .noema-pillars__magazine {
     display: flex;
     justify-content: flex-end;
   }
-
   .bccmag--pillars {
     justify-content: flex-start;
     flex-wrap: wrap;
@@ -848,32 +884,26 @@ section {
     margin-bottom: var(--spacing-sm);
     width: 100%;
   }
-
   .bccmag--pillars .bccmag__bcc {
     font-size: clamp(3rem, 6vw, 4rem);
     -webkit-text-stroke: 2px var(--noema-accent);
   }
-
   .bccmag--pillars .bccmag__mag {
     font-size: clamp(1.5rem, 3vw, 2.5rem);
     margin-bottom: 0.25rem;
   }
-
   .noema-pillars__subtitle {
     font-size: 1.25rem;
   }
-
   .noema-pillars__descriptions {
     margin-top: var(--spacing-sm);
     text-align: left;
     max-width: 100%;
   }
-
   .noema-pillars__description {
     font-size: 1rem;
     color: rgba(255, 255, 255, 0.95);
   }
-
   .noema-pillars__magazine-img {
     max-width: 240px;
     display: block;
@@ -885,23 +915,18 @@ section {
     justify-content: center;
     margin-top: var(--spacing-lg);
   }
-
   .noema-pillars__content-overlay {
     background-color: rgba(0, 0, 0, 0.6);
   }
-
   .noema-pillars__content {
     margin-bottom: 0;
   }
-
   .noema-pillars__descriptions {
     gap: var(--spacing-md);
   }
-
   .noema-pillars__bottom-bar p {
     font-size: 1rem;
   }
-
   .noema-pillars__magazine-img {
     max-width: 320px;
     margin: 0 auto;
@@ -913,39 +938,110 @@ section {
     font-size: 4rem;
     -webkit-text-stroke: 2px var(--noema-accent);
   }
-
   .bccmag--pillars .bccmag__mag {
     font-size: 1.5rem;
     margin-bottom: 0.25rem;
   }
-
   .noema-pillars__subtitle {
     font-size: 1.25rem;
   }
-
   .noema-pillars__description {
     font-size: 1rem;
     margin-bottom: var(--spacing-sm);
     line-height: 1.4;
     text-align: left;
   }
-
   .noema-pillars__bottom-bar p {
     font-size: 0.85rem;
     padding: 0 var(--spacing-xs);
     line-height: 1.4;
     text-align: center;
   }
-
   .noema-pillars__content-overlay {
     padding: var(--spacing-md) 0;
   }
-
   .noema-pillars__magazine-img {
     max-width: 240px;
   }
 }
 
+/* BCC Focus Areas (Redesign) */
+.noema-bcc-focus {
+  border-top: 5px solid var(--noema-accent);
+  border-bottom: 5px solid var(--noema-accent);
+  padding: var(--spacing-sm) 0;
+  background-color: var(--noema-white);
+}
+
+.bcc-focus-item {
+  text-align: left;
+}
+
+.bcc-focus-title {
+  font-family: var(--font-freight-big-pro);
+  font-weight: 900;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--noema-black);
+  line-height: 1;
+  letter-spacing: -1px;
+}
+
+.bcc-focus-title span {
+  color: var(--noema-accent);
+}
+
+.bcc-focus-image {
+  width: 100%;
+  margin-bottom: var(--spacing-md);
+  height: 250px;
+  overflow: hidden; /* Ensure zoom stays within bounds */
+}
+
+.bcc-focus-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth zoom transition */
+}
+
+.bcc-focus-item:hover .bcc-focus-image {
+  transform: none; /* No movement up */
+}
+
+.bcc-focus-item:hover .bcc-focus-image img {
+  transform: scale(1.1); /* Zoom in effect */
+  transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Smooth zoom transition */
+}
+
+.pillar-description {
+  /* Keep generic name or update if needed, currently used for bottom text */
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  color: var(--noema-grey-dark-grey);
+}
+
+.pillar-description .highlight {
+  color: var(--noema-accent);
+  font-weight: 700;
+}
+
+@media (max-width: 991.98px) {
+  .bcc-focus-image {
+    height: 400px; /* Adjust height for tablets */
+  }
+}
+
+@media (max-width: 767.98px) {
+  .bcc-focus-title {
+    font-size: 2.5rem;
+  }
+  .bcc-focus-image {
+    height: 300px; /* Adjust height for mobile */
+  }
+}
+
+/* Services & Ecosystem */
 .noema-pillar {
   text-align: center;
   padding: var(--spacing-md);
@@ -974,13 +1070,14 @@ section {
 .noema-network {
   background-color: var(--noema-grey-light);
 }
-
 .noema-publishing {
   background-color: var(--noema-white);
 }
-
 .noema-creative {
   background-color: var(--noema-grey-light);
+}
+.noema-partners {
+  background-color: var(--noema-white);
 }
 
 .noema-service-card {
@@ -998,10 +1095,13 @@ section {
   transform: translateY(-4px);
 }
 
-.noema-partners {
-  background-color: var(--noema-white);
+@media (max-width: 767.98px) {
+  .noema-pillar {
+    margin-bottom: var(--spacing-md);
+  }
 }
 
+/* Partners */
 .noema-partners__grid {
   display: flex;
   flex-wrap: wrap;
@@ -1025,6 +1125,7 @@ section {
   opacity: 1;
 }
 
+/* Footer */
 .noema-footer {
   background-color: var(--noema-grey-dark);
   color: var(--noema-white);
@@ -1056,20 +1157,4 @@ section {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   font-size: 0.875rem;
   color: var(--noema-grey-medium);
-}
-
-@media (max-width: 991.98px) {
-  section {
-    padding: var(--spacing-lg) 0;
-  }
-}
-
-@media (max-width: 767.98px) {
-  section {
-    padding: var(--spacing-md) 0;
-  }
-
-  .noema-pillar {
-    margin-bottom: var(--spacing-md);
-  }
 }
