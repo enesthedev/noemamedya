@@ -1,4 +1,22 @@
 @font-face {
+  font-family: "FreightBigPro";
+  src: url("../fonts/Freight Big Pro/Freight Big Pro Black.otf")
+    format("opentype");
+  font-weight: 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "FreightBigPro";
+  src: url("../fonts/Freight Big Pro/Freight Big Pro Light.otf")
+    format("opentype");
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
   font-family: "Gotham";
   src: url("../fonts/Gotham/Gotham Book/Gotham Book.otf") format("opentype");
   font-weight: 400;
@@ -80,11 +98,12 @@
   --noema-grey-dark: #343a40;
   --noema-grey-dark-grey: #231f20;
 
-  --font-gotham: "Gotham", sans-serif; /* Gotham (Local) */
-  --font-mestiza: "DM Serif Display", serif; /* Mestiza alternative */
-  --font-freight: "Abril Fatface", serif; /* FreightBigProBlack alternative */
-  --font-petro: "Exo 2", sans-serif; /* PetroSans alternative */
-  --font-agressive: "Anton", sans-serif; /* Agressive alternative */
+  --font-gotham: "Gotham", sans-serif;
+  --font-mestiza: "DM Serif Display", serif;
+  --font-freight: "Abril Fatface", serif;
+  --font-freight-big-pro: "FreightBigPro", serif;
+  --font-petro: "Exo 2", sans-serif;
+  --font-agressive: "Anton", sans-serif;
   --font-clan: "FFClanPro", sans-serif;
 
   --font-heading: var(--font-freight);
@@ -102,6 +121,12 @@
   --transition-fast: 0.2s ease;
   --transition-base: 0.3s ease;
   --transition-slow: 0.5s ease;
+
+  --navbar-height-desktop: 80px;
+  --navbar-height-tablet: 70px;
+  --navbar-height-mobile: 60px;
+  --navbar-padding-x: var(--spacing-md);
+  --navbar-padding-x-mobile: var(--spacing-sm);
 }
 
 *,
@@ -151,20 +176,19 @@ body {
 }
 
 .noema-navbar {
-  height: 150px;
+  height: var(--navbar-height-desktop);
   background-color: var(--noema-grey-dark-grey);
   display: flex;
-  align-items: end;
+  align-items: center;
+  padding: 0 var(--navbar-padding-x);
 }
 
 .noema-navbar__container {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
-  border-bottom: 1px solid var(--noema-white);
-  padding-bottom: var(--spacing-sm);
-  padding-left: 0;
-  padding-right: 0;
+  align-items: center;
+  height: 100%;
+  padding: 0;
 }
 
 .noema-navbar__logo {
@@ -179,8 +203,8 @@ body {
 
 .noema-navbar__menu {
   display: flex;
-  gap: var(--spacing-lg);
-  align-items: flex-end;
+  gap: var(--spacing-md);
+  align-items: center;
 }
 
 .noema-navbar__menu-btn {
@@ -209,16 +233,19 @@ body {
 
 .bccmag {
   display: inline-flex;
-  align-items: flex-end;
+  align-items: baseline;
   line-height: 1;
 }
 
 .bccmag__bcc {
-  font-size: 1.5rem;
-  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-family: var(--font-freight-big-pro);
+  font-weight: 900;
   color: var(--noema-accent);
   text-transform: uppercase;
-  line-height: 0.8;
+  line-height: 1;
+  -webkit-text-stroke: 1.25px var(--noema-accent);
+  paint-order: stroke fill;
   transition:
     color var(--transition-base),
     transform var(--transition-base);
@@ -228,8 +255,8 @@ body {
   font-size: 1rem;
   text-transform: uppercase;
   color: var(--noema-white);
-  font-family: var(--font-heading);
-  line-height: 0.8;
+  font-family: var(--font-freight-big-pro);
+  font-weight: 900;
   transition:
     color var(--transition-base),
     transform var(--transition-base);
@@ -237,7 +264,6 @@ body {
 
 .hover-effect-1:hover .noema-navbar__menu-btn__square {
   transform: rotate(180deg) scale(1.2);
-  background-color: var(--noema-white);
 }
 
 .hover-effect-1:hover .bccmag__mag {
@@ -256,7 +282,7 @@ body {
   color: var(--noema-white);
   text-transform: uppercase;
   display: inline-flex;
-  align-items: flex-end;
+  align-items: baseline;
   line-height: 1;
   letter-spacing: 1px;
   transition:
@@ -444,13 +470,21 @@ img {
 }
 
 @media (max-width: 991.98px) {
+  .noema-navbar {
+    height: var(--navbar-height-tablet);
+  }
+
+  .noema-navbar__menu {
+    gap: var(--spacing-md);
+  }
+
   .hero {
     min-height: auto;
   }
 
   .hero__content {
     min-height: auto;
-    padding-top: 180px;
+    padding-top: 120px;
   }
 
   .hero__headline {
@@ -467,8 +501,38 @@ img {
 }
 
 @media (max-width: 767.98px) {
+  .noema-navbar {
+    height: var(--navbar-height-mobile);
+    padding: 0 var(--navbar-padding-x-mobile);
+  }
+
+  .noema-navbar__logo img {
+    height: 28px;
+  }
+
+  .noema-navbar__menu {
+    gap: var(--spacing-sm);
+    flex-direction: row-reverse;
+  }
+
+  .noema-navbar__menu-btn__square {
+    display: none;
+  }
+
+  .bccmag__bcc {
+    font-size: 1rem;
+  }
+
+  .bccmag__mag {
+    font-size: 0.75rem;
+  }
+
+  .navbar-creative {
+    font-size: 0.875rem;
+  }
+
   .hero__content {
-    padding-top: 160px;
+    padding-top: 100px;
   }
 
   .hero__title {
@@ -679,8 +743,10 @@ section {
 }
 
 .noema-pillars .bccmag--large .bccmag__mag {
-  font-size: 5rem;
+  font-size: 2.5rem;
   line-height: 0.85;
+  align-self: flex-end;
+  margin-bottom: 0.5rem;
 }
 
 .noema-pillars__email {
