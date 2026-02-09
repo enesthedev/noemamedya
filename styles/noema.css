@@ -299,7 +299,7 @@ a:hover {
 }
 
 .noema-navbar__logo img {
-  height: 40px;
+  height: 54px;
   width: auto;
 }
 
@@ -317,10 +317,10 @@ a:hover {
   cursor: pointer;
 }
 
-.noema-navbar__menu-btn img {
+/* .noema-navbar__menu-btn img {
   height: 24px;
   width: auto;
-}
+} - Removed to allow specific classes to control size */
 
 .accent-dot {
   display: inline-block;
@@ -337,8 +337,8 @@ a:hover {
 }
 
 .noema-navbar__menu-btn__square {
-  height: 0.65rem;
-  width: 0.45rem;
+  height: 0.9rem;
+  width: 0.6rem;
   background-color: var(--noema-accent);
   border-bottom-left-radius: 0.25rem;
   transition:
@@ -373,6 +373,7 @@ a:hover {
   line-height: 1;
   -webkit-text-stroke: 1.25px var(--noema-accent);
   paint-order: stroke fill;
+  display: none; /* Deprecated for image replacement */
 }
 
 .bccmag__mag {
@@ -381,11 +382,57 @@ a:hover {
   color: var(--noema-white);
   font-family: var(--font-freight-big-pro);
   font-weight: 900;
+  display: none; /* Deprecated for image replacement */
+}
+
+.noema-navbar__menu-btn .bccmag-logo-nav {
+  height: 18px;
+  width: auto;
+  display: block;
+}
+
+.bccmag-logo-pillar {
+  height: 80px;
+  width: auto;
+  display: block;
+}
+
+.bccmag-inline {
+  height: 1em;
+  width: auto;
+  vertical-align: middle;
+  display: inline-block;
+  transform: translateY(-2px);
+}
+
+.bccmag-logo-footer {
+  height: 24px;
+  width: auto;
+  display: inline-block;
+  opacity: 0.8;
+}
+
+@media (min-width: 992px) {
+  .noema-navbar__menu-btn .bccmag-logo-nav {
+    height: 24px;
+  }
+  .bccmag-logo-pillar {
+    height: 120px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .noema-navbar__menu-btn .bccmag-logo-nav {
+    height: 15px;
+  }
+  .bccmag-logo-pillar {
+    height: 60px;
+  }
 }
 
 .navbar-creative {
   font-family: var(--font-gotham);
-  font-size: 0.85rem;
+  font-size: 1.3rem;
   color: var(--noema-white);
   text-transform: uppercase;
   display: inline-flex;
@@ -410,6 +457,13 @@ a:hover {
   }
   .noema-navbar__menu {
     gap: var(--spacing-md);
+  }
+  .noema-navbar__menu-btn__square {
+    height: 0.65rem;
+    width: 0.45rem;
+  }
+  .navbar-creative {
+    font-size: 1rem;
   }
 }
 
@@ -764,6 +818,7 @@ section {
   line-height: 0.85;
   align-self: flex-end;
   margin-bottom: 0.5rem;
+  display: none;
 }
 
 .noema-pillars__descriptions {
@@ -1052,7 +1107,6 @@ section {
   background-color: var(--noema-white);
   padding-top: var(--spacing-sm); /* Significantly reduced top padding */
   padding-bottom: var(--spacing-lg);
-  border-bottom: 1px solid var(--noema-grey-light); /* Optional separator */
 }
 
 .bcc-ecosystem-section {

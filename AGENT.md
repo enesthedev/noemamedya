@@ -92,6 +92,7 @@ noema-medya/
 
 | Date | Change |
 |------|--------|
+| 2026-02-09 | Replaced "BCCmag" text with `media/bccmag.png` logo across Navbar, Pillars, Text Content, and Footer with responsive styling |
 | 2026-02-09 | Implemented new Pillars Grid section with 3-column layout and custom typography |
 | 2026-02-09 | Optimized styles/noema.css: Standardized variable usage, grouped components, and improved maintainability |
 | 2026-02-09 | Updated magazine animation to re-trigger on every scroll intersection |
