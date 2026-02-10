@@ -612,6 +612,9 @@ a:hover {
   .hero__title-accent {
     font-size: 2.5rem;
   }
+  .hero__image {
+    object-fit: cover;
+  }
 }
 
 /* Bölümler */
