@@ -1487,6 +1487,10 @@ section {
     font-size: 0.9rem; /* Compact description */
     line-height: 1.4;
   }
+
+  .creative-collage {
+    margin-top: 0px;
+  }
 }
 
 .noema-pillar img {
@@ -1528,7 +1532,7 @@ section {
 .partners-title {
   font-family: var(--font-agressive);
   color: var(--noema-white);
-  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-size: clamp(1.8rem, 2vw, 2rem);
   line-height: 1;
   margin: 0;
   text-transform: uppercase;
@@ -1727,6 +1731,12 @@ section {
   align-items: center;
 }
 
+@media (max-width: 767.98px) {
+  .noema-awards {
+    padding: var(--spacing-md) 0;
+  }
+}
+
 .award-img {
   max-height: 380px;
   max-width: 100%;
@@ -1742,7 +1752,7 @@ section {
 
 .section-title-agressive {
   font-family: var(--font-agressive);
-  font-size: clamp(1.5rem, 2vw, 2rem); /* Matches .partners-title */
+  font-size: clamp(1.8rem, 2vw, 2rem); /* Matches .partners-title */
   line-height: 1;
   text-transform: uppercase;
   margin-bottom: 0;
