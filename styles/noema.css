@@ -1550,7 +1550,7 @@ footer {
 .partners-title {
   font-family: var(--font-agressive);
   color: var(--noema-white);
-  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-size: clamp(1.7rem, 2vw, 2rem);
   line-height: 1;
   margin: 0;
   text-transform: uppercase;
