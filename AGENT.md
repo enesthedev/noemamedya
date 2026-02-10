@@ -92,6 +92,7 @@ noema-medya/
 
 | Date | Change |
 |------|--------|
+| 2026-02-10 | Updated SEO content description and keywords in index.html |
 | 2026-02-10 | Implemented responsive hero image (picture tag) with mobile-specific asset and 300px height constraint |
 | 2026-02-10 | Replaced SVG globe icon with `media/icons/social/www.webp` and updated link to `https://www.bccmag.com/` |
 | 2026-02-09 | Replaced "BCCmag" text with `media/bccmag.png` logo across Navbar, Pillars, Text Content, and Footer with responsive styling |
