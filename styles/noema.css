@@ -1209,12 +1209,13 @@ section {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-sm); /* Reduced gap */
+  gap: var(--spacing-md); /* Reduced gap */
 }
 
 .social-website {
   font-family: var(--font-gotham);
   font-size: 1.1rem;
+  letter-spacing: 0.5rem;
   font-weight: 500;
   color: var(--noema-black);
   display: inline-flex;
