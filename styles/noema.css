@@ -615,7 +615,8 @@ a:hover {
 }
 
 /* Bölümler */
-section {
+section,
+footer {
   padding: var(--spacing-xl) 0;
 }
 
