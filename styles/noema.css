@@ -1017,7 +1017,7 @@ footer {
     font-size: 1.25rem;
   }
   .noema-pillars__description {
-    font-size: 1rem;
+    font-size: 0.9rem;
     margin-bottom: var(--spacing-sm);
     line-height: 1.4;
     text-align: left;
